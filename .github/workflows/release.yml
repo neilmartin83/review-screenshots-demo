@@ -1,0 +1,29 @@
+name: Release
+on:
+  workflow_dispatch:
+permissions: {}
+jobs:
+  checks:
+    name: Check the release
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "Release checked"
+  prod-plan:
+    name: Prod preview / Plan prod
+    needs: checks
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "Plan finished"
+  prod:
+    name: Prod / Apply prod
+    needs: prod-plan
+    runs-on: ubuntu-latest
+    environment: prod
+    steps:
+      - run: echo "Nothing is deployed"
+  publish:
+    name: Publish the release
+    needs: prod
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "Nothing is published"

@@ -1,0 +1,17 @@
+name: Pull request
+on:
+  pull_request:
+    branches: [main]
+permissions: {}
+jobs:
+  checks:
+    name: Format, validate, lint
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "Checks passed"
+  plan-dev:
+    name: Dev / Plan dev
+    needs: checks
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "Plan finished"
